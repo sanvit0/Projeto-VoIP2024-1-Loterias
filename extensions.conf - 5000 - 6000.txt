@@ -1,0 +1,17 @@
+;;;;;;;;;;;;;;projeto;;;;;;;;;
+exten => 5000,1,Answer()
+exten => 5000,n,AGI(consultaloterias.php)
+exten => 5000,n,Hangup()
+
+exten => 5001,1,Answer()
+ same => n,AGI(consultaloterias2.php)
+ same => n,Hangup()
+
+
+exten => 6000,1,Answer()
+same => n,AGI(verifica_acertos.php)
+same => n,Hangup()
+
+exten => 6001,1,Answer()
+same => n,AGI(verifica_acertos2.php)
+same => n,Hangup()
